@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0e1323; /* surface-dim */
+            color: #dee1f9; /* on-background */
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(14, 19, 35, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(225, 232, 240, 0.1);
+        }
+        .cyan-glow-border {
+            border: 1px solid rgba(0, 227, 253, 0.3);
+            box-shadow: 0 0 15px rgba(0, 227, 253, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hypnogram-step {
+            stroke-dasharray: 0;
+            stroke-linejoin: round;
+        }
+        .chart-container {
+            height: 280px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#161b2b",
+                        "surface-container-high": "#25293a",
+                        "on-primary-fixed": "#00174a",
+                        "error-container": "#93000a",
+                        "secondary": "#bdf4ff",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "surface-variant": "#2f3446",
+                        "on-primary": "#002a76",
+                        "surface-container-lowest": "#080d1d",
+                        "on-primary-fixed-variant": "#003ea6",
+                        "inverse-surface": "#dee1f9",
+                        "on-surface": "#dee1f9",
+                        "outline-variant": "#424655",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#c0c7cf",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#0e1323",
+                        "tertiary-container": "#70777e",
+                        "surface-container": "#1a1f30",
+                        "secondary-container": "#00e3fd",
+                        "surface-container-highest": "#2f3446",
+                        "secondary-fixed": "#9cf0ff",
+                        "primary-container": "#246bfd",
+                        "on-primary-container": "#fffeff",
+                        "outline": "#8c90a1",
+                        "surface-bright": "#34384a",
+                        "primary": "#b3c5ff",
+                        "on-secondary-fixed": "#001f24",
+                        "on-tertiary-container": "#ffffff",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "inverse-on-surface": "#2b3041",
+                        "surface-dim": "#0e1323",
+                        "on-background": "#dee1f9",
+                        "on-tertiary-fixed-variant": "#40484e",
+                        "on-secondary-container": "#00616d",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#dce3eb",
+                        "surface-tint": "#b3c5ff",
+                        "tertiary": "#c0c7cf",
+                        "secondary-fixed-dim": "#00daf3",
+                        "on-surface-variant": "#c2c6d8",
+                        "on-tertiary-fixed": "#151c22",
+                        "on-tertiary": "#2a3137",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary": "#00363d",
+                        "inverse-primary": "#0054d8",
+                        "background": "#0e1323"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter-mobile": "12px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background/40 backdrop-blur-xl border-b border-outline-variant/15 px-margin-mobile h-16 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="watch_connected">cast_connected</span>
+<h1 class="font-display text-headline-md text-primary tracking-tight">Ritz Sleep</h1>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-bright/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-outline" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<main class="pt-24 px-margin-mobile space-y-xl">
+<!-- Header & Date Picker -->
+<section class="flex flex-col gap-sm">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Analytics</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">Nightly Analysis</h2>
+</div>
+<div class="glass-card flex items-center gap-2 px-md py-2 rounded-xl border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface">Oct 24, 2023</span>
+</div>
+</div>
+</section>
+<!-- Dual-Chart Component -->
+<section class="glass-card rounded-xl p-md overflow-hidden">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-label-sm text-label-sm text-outline uppercase">Sleep Stages &amp; Heart Rate</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Sleep</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">HR</span>
+</div>
+</div>
+</div>
+<div class="relative chart-container w-full">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex justify-between">
+<div class="h-full border-l border-outline-variant/5"></div>
+<div class="h-full border-l border-outline-variant/5"></div>
+<div class="h-full border-l border-outline-variant/5"></div>
+<div class="h-full border-l border-outline-variant/5"></div>
+<div class="h-full border-l border-outline-variant/5"></div>
+</div>
+<svg class="w-full h-full overflow-visible" viewbox="0 0 400 200">
+<!-- Heart Rate Area (Bottom Layer) -->
+<defs>
+<lineargradient id="hrGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00E5FF" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#00E5FF" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,150 Q40,140 80,165 T160,170 T240,185 T320,160 T400,175 V200 H0 Z" fill="url(#hrGradient)"></path>
+<path d="M0,150 Q40,140 80,165 T160,170 T240,185 T320,160 T400,175" fill="none" stroke="#00E5FF" stroke-width="2"></path>
+<!-- Hypnogram Step Line (Top Layer) -->
+<!-- Awake: 20, Light: 60, Deep: 100 -->
+<path class="hypnogram-step" d="M0,20 H40 V60 H100 V100 H160 V60 H220 V100 H300 V60 H360 V20 H400" fill="none" stroke="#246BFD" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<!-- Labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between pointer-events-none py-1">
+<span class="font-label-sm text-[10px] text-outline">AWAKE</span>
+<span class="font-label-sm text-[10px] text-outline">LIGHT</span>
+<span class="font-label-sm text-[10px] text-outline">DEEP</span>
+</div>
+</div>
+<!-- Time Labels -->
+<div class="flex justify-between mt-4 px-2">
+<span class="font-label-sm text-[10px] text-outline">11PM</span>
+<span class="font-label-sm text-[10px] text-outline">1AM</span>
+<span class="font-label-sm text-[10px] text-outline">3AM</span>
+<span class="font-label-sm text-[10px] text-outline">5AM</span>
+<span class="font-label-sm text-[10px] text-outline">7AM</span>
+</div>
+</section>
+<!-- AI Correlation Component -->
+<section class="glass-card rounded-xl p-lg cyan-glow-border relative overflow-hidden">
+<div class="flex gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="space-y-base">
+<h4 class="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest">Sleep Insight</h4>
+<p class="font-body-md text-body-md text-on-surface">
+                        Your heart rate dropped to its lowest (<span class="text-secondary-container font-bold">52 BPM</span>) during your deepest sleep cycle at <span class="text-secondary-container font-bold">3:00 AM</span>. This indicates high quality cardiovascular recovery.
+                    </p>
+</div>
+</div>
+<!-- Decorative atmospheric blur -->
+<div class="absolute -right-12 -top-12 w-24 h-24 bg-secondary-container/10 blur-3xl rounded-full"></div>
+</section>
+<!-- Metrics Grid (Asymmetric Bento) -->
+<section class="grid grid-cols-2 gap-md">
+<div class="glass-card rounded-xl p-md flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary" data-icon="favorite">favorite</span>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">Lowest HR</div>
+<div class="font-headline-md text-headline-md text-on-background">52 BPM</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary" data-icon="speed">speed</span>
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase">HRV Index</div>
+<div class="font-headline-md text-headline-md text-on-background">78 ms</div>
+</div>
+</div>
+</section>
+<!-- Action Component -->
+<section class="mt-lg">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-4 rounded-xl flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(36,107,253,0.3)] transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                Export Detailed CSV
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-background/40 backdrop-blur-xl border-t border-outline-variant/10 flex justify-around items-center px-4 py-3 pb-safe rounded-t-xl shadow-lg">
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bedtime">bedtime</span>
+<span class="font-label-sm text-label-sm">Wind Down</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 shadow-[0_0_12px_rgba(36,107,253,0.4)]">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.1s ease';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

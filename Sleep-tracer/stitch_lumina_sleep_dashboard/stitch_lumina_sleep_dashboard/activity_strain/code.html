@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Activity &amp; Strain - Ritz Sleep</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0A0F1F; /* Deep Navy Base */
+            color: #dee1f9;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(14, 19, 35, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(225, 232, 240, 0.12);
+        }
+        .luminous-glow {
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+        }
+        .chart-container {
+            position: relative;
+            height: 200px;
+        }
+        .bar-gradient {
+            background: linear-gradient(180deg, #246BFD 0%, rgba(36, 107, 253, 0.2) 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for subtle feel */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(225, 232, 240, 0.1); border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dbe1ff",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2b3041",
+                        "on-primary": "#002a76",
+                        "on-primary-fixed-variant": "#003ea6",
+                        "surface": "#0e1323",
+                        "secondary-container": "#00e3fd",
+                        "on-primary-fixed": "#00174a",
+                        "on-primary-container": "#fffeff",
+                        "primary": "#b3c5ff",
+                        "on-background": "#dee1f9",
+                        "surface-tint": "#b3c5ff",
+                        "secondary": "#bdf4ff",
+                        "on-surface-variant": "#c2c6d8",
+                        "tertiary-fixed": "#dce3eb",
+                        "outline-variant": "#424655",
+                        "surface-container-lowest": "#080d1d",
+                        "on-tertiary-container": "#ffffff",
+                        "primary-container": "#246bfd",
+                        "tertiary-container": "#70777e",
+                        "on-tertiary-fixed-variant": "#40484e",
+                        "inverse-surface": "#dee1f9",
+                        "secondary-fixed": "#9cf0ff",
+                        "surface-container": "#1a1f30",
+                        "on-secondary-fixed": "#001f24",
+                        "on-secondary-container": "#00616d",
+                        "inverse-primary": "#0054d8",
+                        "on-error": "#690005",
+                        "surface-container-low": "#161b2b",
+                        "tertiary-fixed-dim": "#c0c7cf",
+                        "surface-container-high": "#25293a",
+                        "tertiary": "#c0c7cf",
+                        "surface-container-highest": "#2f3446",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "surface-dim": "#0e1323",
+                        "on-tertiary": "#2a3137",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "on-secondary": "#00363d",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#2f3446",
+                        "secondary-fixed-dim": "#00daf3",
+                        "on-tertiary-fixed": "#151c22",
+                        "on-surface": "#dee1f9",
+                        "surface-bright": "#34384a",
+                        "background": "#0e1323",
+                        "error-container": "#93000a",
+                        "outline": "#8c90a1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter-mobile": "12px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-background/40 backdrop-blur-xl text-primary docked full-width top-0 border-b border-outline-variant/15 fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">cast_connected</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile tracking-tight">Activity &amp; Strain</h1>
+</div>
+<div class="flex items-center gap-xs">
+<div class="bg-surface-bright/20 px-3 py-1 rounded-full flex items-center gap-1.5 border border-outline-variant/10">
+<span class="material-symbols-outlined text-[14px] text-[#FF2D55]">favorite</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Sync: Apple Health</span>
+</div>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile max-w-lg mx-auto space-y-xl">
+<!-- Activity Visualization Section -->
+<section class="glass-card rounded-xl p-lg space-y-lg">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Daily Burn &amp; HR Intensity</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Trend Overview</h2>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="text-[10px] font-label-sm text-outline uppercase">Calories</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<span class="text-[10px] font-label-sm text-outline uppercase">HR Avg</span>
+</div>
+</div>
+</div>
+<!-- Integrated Chart Area -->
+<div class="chart-container flex items-end justify-between px-2 pt-4">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between py-2 pointer-events-none">
+<div class="border-t border-outline-variant/5 w-full"></div>
+<div class="border-t border-outline-variant/5 w-full"></div>
+<div class="border-t border-outline-variant/5 w-full"></div>
+</div>
+<!-- Bar & Line Mockup -->
+<div class="relative w-full h-full flex items-end justify-around gap-2">
+<!-- Bars -->
+<div class="w-4 bar-gradient rounded-t-sm" style="height: 40%;"></div>
+<div class="w-4 bar-gradient rounded-t-sm" style="height: 65%;"></div>
+<div class="w-4 bar-gradient rounded-t-sm" style="height: 50%;"></div>
+<div class="w-4 bar-gradient rounded-t-sm" style="height: 85%;"></div>
+<div class="w-4 bar-gradient rounded-t-sm" style="height: 70%;"></div>
+<div class="w-4 bar-gradient rounded-t-sm" style="height: 95%;"></div>
+<div class="w-4 bar-gradient rounded-t-sm" style="height: 60%;"></div>
+<!-- Heart Rate Line Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="none">
+<path class="drop-shadow-[0_0_8px_rgba(0,229,255,0.6)]" d="M0 140 Q 50 100, 100 130 T 200 90 T 300 110 T 400 40" fill="none" stroke="#00E5FF" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<div class="flex justify-between text-outline font-label-sm text-[10px] uppercase px-1">
+<span>06:00</span>
+<span>12:00</span>
+<span>18:00</span>
+<span>Now</span>
+</div>
+</section>
+<!-- Metric Cards Grid -->
+<div class="grid grid-cols-2 gap-md">
+<div class="glass-card rounded-xl p-md flex flex-col items-center text-center space-y-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">local_fire_department</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Active Calories</span>
+<p class="font-headline-md text-headline-md text-on-surface">650 <span class="text-label-md">kcal</span></p>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col items-center text-center space-y-xs">
+<span class="material-symbols-outlined text-secondary-container text-[20px]">ecg_heart</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Peak HR</span>
+<p class="font-headline-md text-headline-md text-on-surface">172 <span class="text-label-md">BPM</span></p>
+</div>
+</div>
+<!-- Recovery Advice Card -->
+<div class="glass-card rounded-xl p-lg border-primary-container/20 luminous-glow relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/10 rounded-full blur-3xl group-hover:bg-primary-container/20 transition-all"></div>
+<div class="relative z-10 flex gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="space-y-xs">
+<h3 class="font-headline-md text-[20px] text-on-surface">High Strain Detected Today</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        Your physical activity has exceeded your normal baseline. Your optimal sleep need has increased to <span class="text-primary font-bold">8h 15m</span> for full recovery and muscle repair.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-14 bg-primary-container text-on-primary-container font-headline-md rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all duration-150 shadow-[0_0_20px_rgba(36,107,253,0.3)]">
+<span class="material-symbols-outlined">add</span>
+            Log Workout
+        </button>
+</main>
+<!-- Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-background/40 backdrop-blur-xl border-t border-outline-variant/10 rounded-t-xl shadow-lg md:hidden">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">bedtime</span>
+<span class="font-label-sm text-label-sm">Wind Down</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 shadow-[0_0_12px_rgba(36,107,253,0.4)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<!-- Decorative Subtle Ambient Glows -->
+<div class="fixed top-0 right-0 w-[300px] h-[300px] bg-primary-container/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 w-[200px] h-[200px] bg-secondary-container/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+<script>
+        // Simple entry animation for cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body></html>

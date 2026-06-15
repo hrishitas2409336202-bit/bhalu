@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#b3c5ff",
+                        "surface-bright": "#34384a",
+                        "outline": "#8c90a1",
+                        "on-primary-container": "#fffeff",
+                        "primary-container": "#246bfd",
+                        "secondary-fixed": "#9cf0ff",
+                        "on-secondary-container": "#00616d",
+                        "on-tertiary-fixed-variant": "#40484e",
+                        "on-error": "#690005",
+                        "surface-dim": "#0e1323",
+                        "on-background": "#dee1f9",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "inverse-on-surface": "#2b3041",
+                        "on-tertiary-container": "#ffffff",
+                        "on-secondary-fixed": "#001f24",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#151c22",
+                        "on-tertiary": "#2a3137",
+                        "secondary-fixed-dim": "#00daf3",
+                        "on-surface-variant": "#c2c6d8",
+                        "tertiary": "#c0c7cf",
+                        "surface-tint": "#b3c5ff",
+                        "tertiary-fixed": "#dce3eb",
+                        "background": "#0e1323",
+                        "inverse-primary": "#0054d8",
+                        "on-secondary": "#00363d",
+                        "secondary": "#bdf4ff",
+                        "surface-container-high": "#25293a",
+                        "surface-container-low": "#161b2b",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#00174a",
+                        "on-primary": "#002a76",
+                        "surface-variant": "#2f3446",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "tertiary-fixed-dim": "#c0c7cf",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#424655",
+                        "on-surface": "#dee1f9",
+                        "inverse-surface": "#dee1f9",
+                        "surface-container-lowest": "#080d1d",
+                        "on-primary-fixed-variant": "#003ea6",
+                        "surface-container-highest": "#2f3446",
+                        "secondary-container": "#00e3fd",
+                        "surface-container": "#1a1f30",
+                        "tertiary-container": "#70777e",
+                        "surface": "#0e1323",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter-mobile": "12px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e1323;
+            color: #dee1f9;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(14, 19, 35, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(225, 232, 240, 0.12);
+        }
+
+        .hypnogram-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s ease-in-out forwards;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .luminous-glow {
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #246bfd;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 h-16 flex justify-between items-center px-margin-mobile bg-background/40 backdrop-blur-xl border-b border-outline-variant/15">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="watch_connected">cast_connected</span>
+<h1 class="font-display text-display text-primary tracking-tight text-[24px]">Ritz Sleep</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:bg-surface-bright/20 p-2 rounded-full transition-all active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-4xl mx-auto space-y-xl">
+<!-- Header Section -->
+<section class="space-y-base">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Sleep Cycle Analysis</h2>
+<p class="font-body-md text-outline">Last Night: 11:14 PM — 07:02 AM</p>
+</section>
+<!-- Hypnogram Visualization -->
+<div class="glass-card rounded-xl p-lg space-y-lg relative overflow-hidden">
+<div class="flex justify-between items-end h-64 w-full relative">
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between py-2 z-10">
+<span class="font-label-sm text-outline uppercase tracking-wider text-[10px]">Awake</span>
+<span class="font-label-sm text-outline uppercase tracking-wider text-[10px]">Light</span>
+<span class="font-label-sm text-outline uppercase tracking-wider text-[10px]">Deep</span>
+</div>
+<!-- Chart Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 py-2 ml-12">
+<div class="border-t border-outline/30 w-full"></div>
+<div class="border-t border-outline/30 w-full"></div>
+<div class="border-t border-outline/30 w-full"></div>
+</div>
+<!-- SVG Hypnogram -->
+<svg class="w-full h-full ml-12" preserveaspectratio="none" viewbox="0 0 800 200">
+<defs>
+<lineargradient id="lineGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#00E5FF;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#246BFD;stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+<!-- Step line path -->
+<path class="hypnogram-path" d="M0,20 L40,20 L40,100 L100,100 L100,180 L160,180 L160,100 L220,100 L220,20 L280,20 L280,100 L340,100 L340,180 L420,180 L420,100 L500,100 L500,180 L580,180 L580,100 L640,100 L640,20 L720,20 L720,100 L800,100" fill="none" stroke="url(#lineGradient)" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Vertical Time Grid -->
+<g class="opacity-5">
+<line stroke="#E1E8F0" x1="100" x2="100" y1="0" y2="200"></line>
+<line stroke="#E1E8F0" x1="200" x2="200" y1="0" y2="200"></line>
+<line stroke="#E1E8F0" x1="300" x2="300" y1="0" y2="200"></line>
+<line stroke="#E1E8F0" x1="400" x2="400" y1="0" y2="200"></line>
+<line stroke="#E1E8F0" x1="500" x2="500" y1="0" y2="200"></line>
+<line stroke="#E1E8F0" x1="600" x2="600" y1="0" y2="200"></line>
+<line stroke="#E1E8F0" x1="700" x2="700" y1="0" y2="200"></line>
+</g>
+</svg>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex justify-between pl-12 text-outline font-label-sm">
+<span>11PM</span>
+<span>1AM</span>
+<span>3AM</span>
+<span>5AM</span>
+<span>7AM</span>
+</div>
+</div>
+<!-- Metric Details Bento -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="glass-card rounded-xl p-md flex flex-col items-center justify-center text-center space-y-xs">
+<span class="font-label-sm text-outline uppercase">Deep Sleep</span>
+<span class="font-headline-md text-headline-md text-primary">1h 42m</span>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col items-center justify-center text-center space-y-xs">
+<span class="font-label-sm text-outline uppercase">REM</span>
+<span class="font-headline-md text-headline-md text-secondary-container">2h 15m</span>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col items-center justify-center text-center space-y-xs">
+<span class="font-label-sm text-outline uppercase">Light Sleep</span>
+<span class="font-headline-md text-headline-md text-on-surface">3h 28m</span>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col items-center justify-center text-center space-y-xs">
+<span class="font-label-sm text-outline uppercase">Awake</span>
+<span class="font-headline-md text-headline-md text-error">22m</span>
+</div>
+</div>
+<!-- Glassmorphic Insight Card -->
+<div class="glass-card rounded-xl p-lg border-l-4 border-primary-container relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-container/10 blur-[40px] rounded-full group-hover:bg-primary-container/20 transition-all duration-700"></div>
+<div class="flex gap-md items-start">
+<div class="bg-primary-container p-2 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(36,107,253,0.3)]">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="space-y-xs">
+<h4 class="font-label-md text-primary uppercase tracking-widest">Scientific Insight</h4>
+<p class="font-body-lg text-on-surface leading-relaxed">
+<span class="font-bold">💡 INSIGHT:</span> Caffeine after 4 PM reduced deep sleep by 32 mins.
+                    </p>
+<p class="font-body-md text-outline text-sm">Our sensors detected high physiological arousal during the first two sleep cycles, typical of late-day stimulant consumption.</p>
+</div>
+</div>
+</div>
+<!-- Trends Section -->
+<section class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Weekly Comparison</h3>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-md glass-card rounded-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Sleep Efficiency</p>
+<p class="font-label-sm text-outline">Vs. Last Week</p>
+</div>
+</div>
+<span class="font-headline-md text-secondary-fixed-dim">+4%</span>
+</div>
+<div class="flex items-center justify-between p-md glass-card rounded-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="trending_down">trending_down</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Latency Period</p>
+<p class="font-label-sm text-outline">Vs. Last Week</p>
+</div>
+</div>
+<span class="font-headline-md text-error">-12m</span>
+</div>
+</div>
+</section>
+<!-- Export Action -->
+<div class="flex justify-center pt-md">
+<button class="flex items-center gap-xs font-label-md text-primary-container hover:text-primary transition-colors py-md px-lg active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[18px]" data-icon="description">description</span>
+                Export Medical CSV
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-background/40 backdrop-blur-xl border-t border-outline-variant/10 rounded-t-xl shadow-lg md:hidden">
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group active:opacity-80 active:scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group active:opacity-80 active:scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="bedtime">bedtime</span>
+<span class="font-label-sm text-label-sm">Wind Down</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 shadow-[0_0_12px_rgba(36,107,253,0.4)] cursor-pointer active:opacity-80 active:scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group active:opacity-80 active:scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</div>
+</nav>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('button, .cursor-pointer').forEach(el => {
+            el.addEventListener('touchstart', () => {
+                el.classList.add('scale-95', 'opacity-80');
+            });
+            el.addEventListener('touchend', () => {
+                el.classList.remove('scale-95', 'opacity-80');
+            });
+        });
+
+        // Simulating interactive chart hover
+        const svg = document.querySelector('svg');
+        svg.addEventListener('mousemove', (e) => {
+            // High-end UI would calculate the nearest point and show a tooltip
+            // For now, simple visual feedback
+        });
+    </script>
+</body></html>

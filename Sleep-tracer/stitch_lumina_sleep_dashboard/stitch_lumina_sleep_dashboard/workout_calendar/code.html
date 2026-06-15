@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ritz Sleep - Workout Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#2f3446",
+            "on-surface-variant": "#c2c6d8",
+            "tertiary": "#c0c7cf",
+            "surface-container-low": "#161b2b",
+            "primary-fixed-dim": "#b3c5ff",
+            "secondary": "#bdf4ff",
+            "tertiary-fixed-dim": "#c0c7cf",
+            "surface-container-lowest": "#080d1d",
+            "surface-container-high": "#25293a",
+            "inverse-on-surface": "#2b3041",
+            "surface-container": "#1a1f30",
+            "on-primary-fixed": "#00174a",
+            "surface": "#0e1323",
+            "secondary-fixed": "#9cf0ff",
+            "tertiary-container": "#70777e",
+            "inverse-surface": "#dee1f9",
+            "surface-variant": "#2f3446",
+            "on-error": "#690005",
+            "secondary-container": "#00e3fd",
+            "on-tertiary": "#2a3137",
+            "on-secondary-fixed-variant": "#004f58",
+            "on-secondary-container": "#00616d",
+            "on-primary": "#002a76",
+            "surface-tint": "#b3c5ff",
+            "on-primary-container": "#fffeff",
+            "inverse-primary": "#0054d8",
+            "error-container": "#93000a",
+            "primary-fixed": "#dbe1ff",
+            "primary-container": "#246bfd",
+            "on-tertiary-container": "#ffffff",
+            "surface-bright": "#34384a",
+            "on-secondary-fixed": "#001f24",
+            "tertiary-fixed": "#dce3eb",
+            "on-background": "#dee1f9",
+            "surface-dim": "#0e1323",
+            "primary": "#b3c5ff",
+            "outline-variant": "#424655",
+            "on-tertiary-fixed-variant": "#40484e",
+            "error": "#ffb4ab",
+            "on-surface": "#dee1f9",
+            "on-error-container": "#ffdad6",
+            "background": "#0e1323",
+            "on-tertiary-fixed": "#151c22",
+            "outline": "#8c90a1",
+            "on-primary-fixed-variant": "#003ea6",
+            "on-secondary": "#00363d",
+            "secondary-fixed-dim": "#00daf3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "xl": "32px",
+            "xs": "8px",
+            "margin-mobile": "20px",
+            "lg": "24px",
+            "base": "4px",
+            "gutter-mobile": "12px",
+            "md": "16px"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #0A0F1F;
+      color: #E1E8F0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+      background: rgba(26, 31, 48, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(225, 232, 240, 0.1);
+    }
+    .glow-dot {
+      box-shadow: 0 0 12px #00E5FF;
+    }
+    .active-day-glow {
+      box-shadow: 0 0 20px rgba(36, 107, 253, 0.3);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md selection:bg-secondary-container/30">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHhE9f3h_yz1c6SqX1zreSBb2giFqyvVoBhSyXdfI9FF0d8p8CsPCxHfPn7SFOKGqNknyREjx9yhqAWzA5c8x7RxgtXg5p8bpqH_-RkL4gYidXzpJQocf5Zuso-lnDTwwosdrvD_w5TwkU5CYLGOvOvI8S1B2X4KB0OXCDrZeEL0oAP55RmKqQoMbCaFW_m11HQTtulIINafGsQtSMBPABiGHutSF8s6OaIFZAv8ioBb7HkCRN_nYxNqLGrWM_QJ-qcI6ktTEOxyAr"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Workout Calendar</h1>
+</div>
+<button class="flex items-center justify-center p-2 rounded-full bg-secondary-container/10 text-secondary-container active:scale-95 duration-200 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
+</button>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-md mx-auto">
+<!-- Weekly Schedule Strip -->
+<section class="mb-xl">
+<div class="flex justify-between items-center overflow-x-auto custom-scrollbar gap-2 py-2">
+<div class="flex flex-col items-center gap-1 min-w-[44px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mon</span>
+<div class="w-11 h-11 flex items-center justify-center rounded-lg glass-card text-on-surface">14</div>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[44px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tue</span>
+<div class="w-11 h-11 flex items-center justify-center rounded-lg glass-card text-on-surface">15</div>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[44px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Wed</span>
+<div class="w-11 h-11 flex items-center justify-center rounded-lg bg-primary-container text-white active-day-glow font-bold">16</div>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-container glow-dot mt-0.5"></div>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[44px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Thu</span>
+<div class="w-11 h-11 flex items-center justify-center rounded-lg glass-card text-on-surface">17</div>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[44px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fri</span>
+<div class="w-11 h-11 flex items-center justify-center rounded-lg glass-card text-on-surface">18</div>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[44px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sat</span>
+<div class="w-11 h-11 flex items-center justify-center rounded-lg glass-card text-on-surface">19</div>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[44px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sun</span>
+<div class="w-11 h-11 flex items-center justify-center rounded-lg glass-card text-on-surface">20</div>
+</div>
+</div>
+</section>
+<!-- Recovery Insight -->
+<section class="mb-xl">
+<div class="glass-card p-lg rounded-xl border border-white/10">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Optimal Schedule Window</h3>
+<p class="font-body-md text-on-surface leading-relaxed">
+              Your HRV levels indicate peak recovery between <span class="text-secondary-container font-semibold">6:00 AM and 9:00 AM</span> today. Heavy lifting is highly recommended during this window.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Daily Routine Timeline -->
+<section class="mb-xl">
+<div class="relative pl-8">
+<!-- Vertical Line -->
+<div class="absolute left-3.5 top-2 bottom-2 w-px bg-white/5"></div>
+<!-- Block 1 -->
+<div class="relative mb-lg">
+<div class="absolute -left-[22px] top-1 w-3 h-3 rounded-full bg-secondary-container outline outline-4 outline-surface"></div>
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">07:00 AM</span>
+<div class="glass-card p-md rounded-xl flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">fitness_center</span>
+</div>
+<div>
+<h4 class="font-body-md font-semibold text-on-surface">Strength Training - Upper Body</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">45 mins</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container text-[18px]" style="font-variation-settings: 'FILL' 0;">check</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Block 2 -->
+<div class="relative mb-lg">
+<div class="absolute -left-[22px] top-1 w-3 h-3 rounded-full border-2 border-white/20 bg-surface"></div>
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">05:30 PM</span>
+<div class="glass-card p-md rounded-xl flex items-center justify-between border-l-4 border-l-secondary-container">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 0;">directions_run</span>
+</div>
+<div>
+<h4 class="font-body-md font-semibold text-on-surface">Cardio - Zone 2 Run</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">30 mins</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-white/5 text-secondary-container">Upcoming</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Rest Day Planner -->
+<section class="mb-xl pt-4 border-t border-white/5">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-body-md font-semibold text-on-surface">Dedicated Recovery/Rest Days</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Skip training to optimize sleep cycles</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer group">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container"></div>
+</label>
+</div>
+</section>
+<!-- Hero Visual Background (Abstract Atmospheric) -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 opacity-30">
+
+</div>
+</main>
+<!-- CTA Floating Action -->
+<div class="fixed bottom-24 left-0 w-full px-margin-mobile z-40">
+<button class="w-full h-14 bg-primary-container text-white font-bold rounded-xl active:scale-[0.98] transition-transform duration-200 shadow-xl shadow-primary-container/20">
+      Save Schedule
+    </button>
+</div>
+<!-- Shared Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container/40 backdrop-blur-xl border-t border-white/10 flex justify-around items-center px-4 pb-6 pt-2">
+<a class="flex flex-col items-center justify-center text-secondary-container drop-shadow-[0_0_12px_rgba(0,229,255,0.4)] transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bedtime</span>
+<span class="font-label-sm text-label-sm">Wind Down</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">insights</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<script>
+    // Micro-interaction for toggle and active states
+    document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+      toggle.addEventListener('change', (e) => {
+        const label = e.target.closest('section').querySelector('p');
+        if(e.target.checked) {
+          label.classList.add('text-secondary-container');
+        } else {
+          label.classList.remove('text-secondary-container');
+        }
+      });
+    });
+
+    // Handle day selection
+    const days = document.querySelectorAll('.min-w-\\[44px\\] .glass-card, .min-w-\\[44px\\] .bg-primary-container');
+    days.forEach(day => {
+        day.addEventListener('click', () => {
+            days.forEach(d => {
+                d.classList.remove('bg-primary-container', 'text-white', 'active-day-glow', 'font-bold');
+                d.classList.add('glass-card', 'text-on-surface');
+                const dot = d.parentElement.querySelector('.glow-dot');
+                if(dot) dot.classList.add('hidden');
+            });
+            day.classList.add('bg-primary-container', 'text-white', 'active-day-glow', 'font-bold');
+            day.classList.remove('glass-card', 'text-on-surface');
+            const newDot = day.parentElement.querySelector('.glow-dot');
+            if(newDot) newDot.classList.remove('hidden');
+        });
+    });
+  </script>
+</body></html>

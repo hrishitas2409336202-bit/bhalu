@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#b3c5ff",
+                    "surface-bright": "#34384a",
+                    "outline": "#8c90a1",
+                    "on-primary-container": "#fffeff",
+                    "primary-container": "#246bfd",
+                    "secondary-fixed": "#9cf0ff",
+                    "on-secondary-container": "#00616d",
+                    "on-tertiary-fixed-variant": "#40484e",
+                    "on-error": "#690005",
+                    "surface-dim": "#0e1323",
+                    "on-background": "#dee1f9",
+                    "on-secondary-fixed-variant": "#004f58",
+                    "inverse-on-surface": "#2b3041",
+                    "on-tertiary-container": "#ffffff",
+                    "on-secondary-fixed": "#001f24",
+                    "primary-fixed": "#dbe1ff",
+                    "on-tertiary-fixed": "#151c22",
+                    "on-tertiary": "#2a3137",
+                    "secondary-fixed-dim": "#00daf3",
+                    "on-surface-variant": "#c2c6d8",
+                    "tertiary": "#c0c7cf",
+                    "surface-tint": "#b3c5ff",
+                    "tertiary-fixed": "#dce3eb",
+                    "background": "#0e1323",
+                    "inverse-primary": "#0054d8",
+                    "on-secondary": "#00363d",
+                    "secondary": "#bdf4ff",
+                    "surface-container-high": "#25293a",
+                    "surface-container-low": "#161b2b",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#00174a",
+                    "on-primary": "#002a76",
+                    "surface-variant": "#2f3446",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "tertiary-fixed-dim": "#c0c7cf",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#424655",
+                    "on-surface": "#dee1f9",
+                    "inverse-surface": "#dee1f9",
+                    "surface-container-lowest": "#080d1d",
+                    "on-primary-fixed-variant": "#003ea6",
+                    "surface-container-highest": "#2f3446",
+                    "secondary-container": "#00e3fd",
+                    "surface-container": "#1a1f30",
+                    "tertiary-container": "#70777e",
+                    "surface": "#0e1323",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "gutter-mobile": "12px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "margin-mobile": "20px",
+                    "sm": "12px",
+                    "base": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e1323;
+            color: #dee1f9;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(14, 19, 35, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(225, 232, 240, 0.12);
+        }
+        .active-glow {
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+        }
+        .royal-glow {
+            box-shadow: 0 0 16px rgba(36, 107, 253, 0.3);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar -->
+<header class="bg-background/40 backdrop-blur-xl text-primary docked full-width top-0 border-b border-outline-variant/15 flex justify-between items-center px-margin-mobile h-16 w-full z-50 fixed">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">cast_connected</span>
+<h1 class="font-display text-display text-primary tracking-tight" style="font-size: 24px;">Ritz Sleep</h1>
+</div>
+<button class="hover:bg-surface-bright/20 p-2 rounded-full transition-all active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined text-outline">account_circle</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-2xl mx-auto space-y-xl">
+<!-- Header Section -->
+<section>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Evening Routine</h2>
+<p class="font-body-md text-outline">Prepare your mind and body for restorative rest.</p>
+</section>
+<!-- Checklist Section -->
+<section class="space-y-md">
+<h3 class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Rituals</h3>
+<div class="space-y-sm">
+<!-- Checklist Item 1 -->
+<div class="glass-card p-md rounded-xl flex items-center justify-between group cursor-pointer transition-all active:scale-[0.98]" onclick="toggleCheck(this)">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center transition-colors group-[.checked]:bg-secondary-container group-[.checked]:border-secondary-container">
+<span class="material-symbols-outlined text-outline group-[.checked]:text-on-secondary-container text-[20px] transition-opacity opacity-0 group-[.checked]:opacity-100">check</span>
+</div>
+<span class="font-body-lg text-on-surface">Hydration</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">water_drop</span>
+</div>
+<!-- Checklist Item 2 -->
+<div class="glass-card p-md rounded-xl flex items-center justify-between group cursor-pointer transition-all active:scale-[0.98]" onclick="toggleCheck(this)">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center transition-colors group-[.checked]:bg-secondary-container group-[.checked]:border-secondary-container">
+<span class="material-symbols-outlined text-outline group-[.checked]:text-on-secondary-container text-[20px] transition-opacity opacity-0 group-[.checked]:opacity-100">check</span>
+</div>
+<span class="font-body-lg text-on-surface">Deep Breathing</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">air</span>
+</div>
+</div>
+</section>
+<!-- Audio Player Section -->
+<section class="glass-card p-lg rounded-3xl relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-wider mb-base">Now Playing</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Deep Space Ambient</h3>
+</div>
+<div class="w-12 h-12 glass-card rounded-full flex items-center justify-center border-outline/20">
+<span class="material-symbols-outlined text-secondary-fixed">graphic_eq</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="space-y-xs mb-lg">
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container active-glow w-[35%] rounded-full"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>12:45</span>
+<span>45:00</span>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex justify-center items-center gap-xl">
+<button class="text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[32px]">skip_previous</span>
+</button>
+<button class="w-16 h-16 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center active:scale-90 transition-all royal-glow">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[32px]">skip_next</span>
+</button>
+</div>
+</div>
+<!-- Atmospheric background graphic for audio player -->
+<div class="absolute -bottom-20 -right-20 w-64 h-64 bg-primary-container/10 blur-[80px] rounded-full"></div>
+</section>
+<!-- Automation Toggle -->
+<section class="glass-card p-md rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-body-lg text-on-surface">Auto-Fade on Sleep Detection</h4>
+<p class="font-label-sm text-label-sm text-outline">Gradually lower volume as you drift off</p>
+</div>
+</div>
+<!-- Custom Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-dim border border-outline-variant/30 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-on-surface-variant peer-checked:after:bg-secondary-container after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary-container/20"></div>
+</label>
+</section>
+<!-- Action Button -->
+<section class="pt-lg">
+<button class="w-full h-16 bg-primary-container text-on-primary-container rounded-2xl font-headline-md text-headline-md flex items-center justify-center gap-md active:scale-95 transition-all royal-glow">
+<span>Enter Sleep Mode</span>
+<span class="material-symbols-outlined">bedtime</span>
+</button>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="bg-background/40 backdrop-blur-xl fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe border-t border-outline-variant/10 rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 shadow-[0_0_12px_rgba(36,107,253,0.4)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+<span class="font-label-sm text-label-sm">Wind Down</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<script>
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+            const icon = el.querySelector('.w-8 h-8');
+            if (el.classList.contains('checked')) {
+                el.style.borderColor = 'rgba(0, 229, 255, 0.4)';
+            } else {
+                el.style.borderColor = 'rgba(225, 232, 240, 0.12)';
+            }
+        }
+
+        // Simple micro-interaction for the entering sleep mode
+        document.querySelector('button.bg-primary-container').addEventListener('click', function() {
+            this.innerHTML = '<span>Activating...</span><span class="material-symbols-outlined animate-spin">progress_activity</span>';
+            setTimeout(() => {
+                this.innerHTML = '<span>Sleep Mode Active</span><span class="material-symbols-outlined">nights_stay</span>';
+                this.classList.remove('bg-primary-container');
+                this.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                this.style.boxShadow = '0 0 20px rgba(0, 227, 253, 0.5)';
+            }, 1200);
+        });
+    </script>
+</body></html>

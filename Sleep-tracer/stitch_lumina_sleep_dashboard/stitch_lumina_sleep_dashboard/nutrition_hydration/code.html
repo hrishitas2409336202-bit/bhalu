@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Ritz Sleep - Nutrition &amp; Hydration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0A0F1F;
+            color: #dee1f9;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(26, 31, 48, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(225, 232, 240, 0.12);
+        }
+        .luminous-glow-cyan {
+            filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.4));
+        }
+        .luminous-glow-blue {
+            filter: drop-shadow(0 0 8px rgba(36, 107, 253, 0.4));
+        }
+        .ring-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+        /* Custom scrollbar for horizontal logs */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dbe1ff",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2b3041",
+                        "on-primary": "#002a76",
+                        "on-primary-fixed-variant": "#003ea6",
+                        "surface": "#0e1323",
+                        "secondary-container": "#00e3fd",
+                        "on-primary-fixed": "#00174a",
+                        "on-primary-container": "#fffeff",
+                        "primary": "#b3c5ff",
+                        "on-background": "#dee1f9",
+                        "surface-tint": "#b3c5ff",
+                        "secondary": "#bdf4ff",
+                        "on-surface-variant": "#c2c6d8",
+                        "tertiary-fixed": "#dce3eb",
+                        "outline-variant": "#424655",
+                        "surface-container-lowest": "#080d1d",
+                        "on-tertiary-container": "#ffffff",
+                        "primary-container": "#246bfd",
+                        "tertiary-container": "#70777e",
+                        "on-tertiary-fixed-variant": "#40484e",
+                        "inverse-surface": "#dee1f9",
+                        "secondary-fixed": "#9cf0ff",
+                        "surface-container": "#1a1f30",
+                        "on-secondary-fixed": "#001f24",
+                        "on-secondary-container": "#00616d",
+                        "inverse-primary": "#0054d8",
+                        "on-error": "#690005",
+                        "surface-container-low": "#161b2b",
+                        "tertiary-fixed-dim": "#c0c7cf",
+                        "surface-container-high": "#25293a",
+                        "tertiary": "#c0c7cf",
+                        "surface-container-highest": "#2f3446",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "surface-dim": "#0e1323",
+                        "on-tertiary": "#2a3137",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "on-secondary": "#00363d",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#2f3446",
+                        "secondary-fixed-dim": "#00daf3",
+                        "on-tertiary-fixed": "#151c22",
+                        "on-surface": "#dee1f9",
+                        "surface-bright": "#34384a",
+                        "background": "#0e1323",
+                        "error-container": "#93000a",
+                        "outline": "#8c90a1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter-mobile": "12px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-background/40 backdrop-blur-xl border-b border-outline-variant/15 docked full-width top-0 fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="watch_connected">cast_connected</span>
+<h1 class="font-display text-headline-md text-primary tracking-tight">Nutrition &amp; Hydration</h1>
+</div>
+<button class="hover:bg-surface-bright/20 rounded-full p-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-outline" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<main class="pt-24 px-margin-mobile space-y-xl max-w-2xl mx-auto">
+<!-- Hero Section: Interlocking Macro Rings -->
+<section class="flex flex-col items-center justify-center py-lg relative">
+<div class="ring-container flex items-center justify-center">
+<!-- SVG Canvas for Interlocking Rings -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Ring 1: Protein (Outer) -->
+<circle class="opacity-20" cx="50" cy="50" fill="none" r="45" stroke="#246BFD" stroke-dasharray="282.7" stroke-dashoffset="70" stroke-linecap="round" stroke-width="6"></circle>
+<circle class="luminous-glow-blue" cx="50" cy="50" fill="none" r="45" stroke="#246BFD" stroke-dasharray="282.7" stroke-dashoffset="120" stroke-linecap="round" stroke-width="6"></circle>
+<!-- Ring 2: Carbs (Middle) -->
+<circle class="opacity-20" cx="50" cy="50" fill="none" r="36" stroke="#00E5FF" stroke-dasharray="226.2" stroke-dashoffset="40" stroke-linecap="round" stroke-width="6"></circle>
+<circle class="luminous-glow-cyan" cx="50" cy="50" fill="none" r="36" stroke="#00E5FF" stroke-dasharray="226.2" stroke-dashoffset="80" stroke-linecap="round" stroke-width="6"></circle>
+<!-- Ring 3: Fats (Inner) -->
+<circle class="opacity-20" cx="50" cy="50" fill="none" r="27" stroke="#246BFD" stroke-dasharray="169.6" stroke-dashoffset="30" stroke-linecap="round" stroke-width="6"></circle>
+<circle class="luminous-glow-blue" cx="50" cy="50" fill="none" r="27" stroke="#246BFD" stroke-dasharray="169.6" stroke-dashoffset="60" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<!-- Center Text -->
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest">KCAL REMAINING</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">1,850 / 2,400</span>
+<div class="flex gap-xs mt-xs">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</div>
+</div>
+</div>
+<!-- Macro Labels -->
+<div class="grid grid-cols-3 w-full mt-lg gap-sm">
+<div class="flex flex-col items-center">
+<span class="font-label-sm text-label-sm text-outline">PROTEIN</span>
+<span class="font-body-md text-body-md text-on-surface">142g</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-sm text-label-sm text-outline">CARBS</span>
+<span class="font-body-md text-body-md text-on-surface">210g</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-sm text-label-sm text-outline">FATS</span>
+<span class="font-body-md text-body-md text-on-surface">68g</span>
+</div>
+</div>
+</section>
+<!-- Quick Log: Glassmorphic Squares -->
+<section class="space-y-md">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Quick Log</h2>
+<div class="flex gap-md overflow-x-auto hide-scrollbar pb-xs">
+<button class="glass-card flex-shrink-0 w-28 h-28 rounded-xl flex flex-col items-center justify-center gap-xs transition-all active:scale-95 hover:bg-surface-bright/20">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Scan Meal</span>
+</button>
+<button class="glass-card flex-shrink-0 w-28 h-28 rounded-xl flex flex-col items-center justify-center gap-xs transition-all active:scale-95 hover:bg-surface-bright/20">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Search Food</span>
+</button>
+<button class="glass-card flex-shrink-0 w-28 h-28 rounded-xl flex flex-col items-center justify-center gap-xs transition-all active:scale-95 hover:bg-surface-bright/20">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="water_drop">water_drop</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+1 Glass</span>
+</button>
+<button class="glass-card flex-shrink-0 w-28 h-28 rounded-xl flex flex-col items-center justify-center gap-xs transition-all active:scale-95 hover:bg-surface-bright/20">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Recent</span>
+</button>
+</div>
+</section>
+<!-- Insight Card -->
+<section class="glass-card p-lg rounded-xl flex items-start gap-md">
+<div class="bg-error-container/20 p-xs rounded-full">
+<span class="material-symbols-outlined text-error text-[20px]" data-icon="warning">warning</span>
+</div>
+<div class="space-y-xs">
+<p class="font-body-md text-body-md text-[#E1E8F0] leading-relaxed">
+                    Eating heavy carbs past 8 PM drops your <span class="text-primary-fixed font-semibold">Sleep Efficiency by 12%</span>.
+                </p>
+<p class="font-label-sm text-label-sm text-outline">Based on your past 7 days of tracking.</p>
+</div>
+</section>
+<!-- Macro Trends Image -->
+<section class="glass-card rounded-xl overflow-hidden">
+<div class="relative h-48 w-full">
+<img alt="Macro Trends Analytics" class="w-full h-full object-cover opacity-60" data-alt="A sophisticated data visualization dashboard showing sleek macro nutrient trends over time. The UI features Royal Blue and Bright Cyan glowing line charts set against a deep navy nocturnal background. The aesthetic is clean, medical-grade, and premium, with glassmorphic layers and soft atmospheric lighting suggesting a high-tech health monitoring app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_aGzqqqgsQCrsppQsYHtIyr4wh27mJCtiskS00PLyUsNg32slGUCc2i5la6U8ahFZm37GiMGI2sO4Uixtkf3GOd_6b8JmJ-Sfy896K_y8VT1qml1PlDbJ5sS04PijlBFfS0YBDf47pg3u78H6kABq11dkm755vaRmvKOkXgNvHRkyDeH_OFeGzaPCuCXGy5H2vPdW5Zu2Bd5t2cDPSQNaxN3p1djBn6HTwGwDx7e4rpQx55-qadtsocECfhzN-wdkAqTxQ7jqxyQU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<h3 class="font-label-sm text-label-sm text-on-primary-container uppercase">Macro Progress</h3>
+</div>
+</div>
+</section>
+<!-- Action Button -->
+<section class="pt-md pb-lg">
+<button class="w-full bg-[#246BFD] text-[#E1E8F0] font-headline-md text-headline-md h-14 rounded-xl shadow-[0_0_20px_rgba(36,107,253,0.3)] transition-all active:scale-[0.98] hover:brightness-110">
+                View Macro Trends
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-background/40 backdrop-blur-xl border-t border-outline-variant/10 shadow-lg flex justify-around items-center px-4 py-3 pb-safe rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="bedtime">bedtime</span>
+<span class="font-label-sm text-label-sm">Wind Down</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 shadow-[0_0_12px_rgba(36,107,253,0.4)]" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple interactive glass response for buttons
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('touchstart', () => {
+                el.style.opacity = '0.8';
+            });
+            el.addEventListener('touchend', () => {
+                el.style.opacity = '1';
+            });
+        });
+    </script>
+</body></html>

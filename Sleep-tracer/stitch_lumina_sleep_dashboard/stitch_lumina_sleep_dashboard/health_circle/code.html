@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Health Circle - Ritz Sleep</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0F1F; /* Specific Deep Navy from prompt */
+      color: #dee1f9;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+      background: rgba(14, 19, 35, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(225, 232, 240, 0.12);
+    }
+    .luminous-glow-cyan {
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+    }
+    .luminous-glow-blue {
+      box-shadow: 0 0 12px rgba(36, 107, 253, 0.4);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(225, 232, 240, 0.1);
+      border-radius: 10px;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#dbe1ff",
+            "on-error-container": "#ffdad6",
+            "inverse-on-surface": "#2b3041",
+            "on-primary": "#002a76",
+            "on-primary-fixed-variant": "#003ea6",
+            "surface": "#0e1323",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#00174a",
+            "on-primary-container": "#fffeff",
+            "primary": "#b3c5ff",
+            "on-background": "#dee1f9",
+            "surface-tint": "#b3c5ff",
+            "secondary": "#bdf4ff",
+            "on-surface-variant": "#c2c6d8",
+            "tertiary-fixed": "#dce3eb",
+            "outline-variant": "#424655",
+            "surface-container-lowest": "#080d1d",
+            "on-tertiary-container": "#ffffff",
+            "primary-container": "#246bfd",
+            "tertiary-container": "#70777e",
+            "on-tertiary-fixed-variant": "#40484e",
+            "inverse-surface": "#dee1f9",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container": "#1a1f30",
+            "on-secondary-fixed": "#001f24",
+            "on-secondary-container": "#00616d",
+            "inverse-primary": "#0054d8",
+            "on-error": "#690005",
+            "surface-container-low": "#161b2b",
+            "tertiary-fixed-dim": "#c0c7cf",
+            "surface-container-high": "#25293a",
+            "tertiary": "#c0c7cf",
+            "surface-container-highest": "#2f3446",
+            "primary-fixed-dim": "#b3c5ff",
+            "surface-dim": "#0e1323",
+            "on-tertiary": "#2a3137",
+            "on-secondary-fixed-variant": "#004f58",
+            "on-secondary": "#00363d",
+            "error": "#ffb4ab",
+            "surface-variant": "#2f3446",
+            "secondary-fixed-dim": "#00daf3",
+            "on-tertiary-fixed": "#151c22",
+            "on-surface": "#dee1f9",
+            "surface-bright": "#34384a",
+            "background": "#0e1323",
+            "error-container": "#93000a",
+            "outline": "#8c90a1"
+          },
+          "spacing": {
+            "margin-mobile": "20px",
+            "gutter-mobile": "12px",
+            "md": "16px",
+            "base": "4px",
+            "xs": "8px",
+            "xl": "32px",
+            "sm": "12px",
+            "lg": "24px"
+          },
+          "fontFamily": {
+            "display": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden flex flex-col">
+<!-- TopAppBar Execution -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background/40 backdrop-blur-xl border-b border-outline-variant/15 flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">cast_connected</span>
+<h1 class="font-display text-headline-md text-primary tracking-tight">Health Circle</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:bg-surface-bright/20 active:scale-95 duration-150 ease-in-out p-xs rounded-full">
+<span class="material-symbols-outlined text-outline">group_add</span>
+</button>
+<button class="hover:bg-surface-bright/20 active:scale-95 duration-150 ease-in-out p-xs rounded-full">
+<span class="material-symbols-outlined text-outline">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 mt-16 pb-32 px-margin-mobile max-w-2xl mx-auto w-full">
+<!-- Section: Hero Challenge Banner -->
+<section class="mt-xl">
+<div class="glass-card rounded-xl p-lg relative overflow-hidden">
+<!-- Background decorative shader -->
+<div class="absolute -right-16 -top-16 opacity-20 pointer-events-none">
+
+</div>
+<div class="relative z-10">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-xs block">Active Challenge</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-md">7 Days of 8+ Hours Sleep</h2>
+<div class="flex justify-between items-end mb-xs">
+<p class="font-body-md text-body-md text-outline">Day 4 of 7</p>
+<p class="font-label-md text-label-md text-secondary">57% Completed</p>
+</div>
+<!-- Bright Cyan Progress Bar -->
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full luminous-glow-cyan w-[57%] transition-all duration-1000 ease-out"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Quick Actions -->
+<section class="mt-xl flex justify-center">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-md px-xl rounded-full flex items-center justify-center gap-xs luminous-glow-blue active:scale-95 transition-transform">
+<span class="material-symbols-outlined">person_add</span>
+        Invite Friends
+      </button>
+</section>
+<!-- Section: Leaderboard -->
+<section class="mt-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Leaderboard</h3>
+<span class="font-label-sm text-label-sm text-outline">Weekly Sleep Score</span>
+</div>
+<div class="space-y-sm">
+<!-- Rank 1: Sarah -->
+<div class="glass-card rounded-xl p-md flex items-center gap-md border-l-4 border-secondary">
+<div class="flex items-center justify-center w-8">
+<span class="font-display text-headline-md text-secondary">1</span>
+</div>
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of Sarah, a calm and healthy woman in a soft-lit indoor setting. The image is stylized with a deep blue tint to match a premium sleep application aesthetic. High-quality lighting highlights subtle facial details while maintaining a serene and sophisticated mood consistent with medical technology design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW1Sph1-iiixM_8OBwnyd-DazFTpeWLOfr0KVp-zZSmkzLhZqnZKQOcpg0VifgriGr0KwAir2Zg49Up6zlp6u21gd_6ddgUHjSYh7qM-sID96tPxA0azeaFDEcycgi2DjSzGkQlnQuaTBV8MrT1KF4h8RODsk3XrFkIf1uV8g58I1-Ci8hyuzb1sWVygeHkg9PMphPygZfNdlIAmr7BKMcRpWfDOQyiwVVrJlyifb9USCpOP7wGut6Nq7TS1BTe0dJCMR56ic-gWl1"/>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-bold text-on-surface">Sarah</p>
+<p class="font-label-sm text-label-sm text-outline">3 day streak</p>
+</div>
+<div class="text-right">
+<p class="font-display text-headline-md text-secondary">92</p>
+<p class="font-label-sm text-label-sm text-outline">Score</p>
+</div>
+</div>
+<!-- Rank 2: Ritz -->
+<div class="glass-card rounded-xl p-md flex items-center gap-md">
+<div class="flex items-center justify-center w-8">
+<span class="font-display text-headline-md text-primary">2</span>
+</div>
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/30 relative">
+<img class="w-full h-full object-cover" data-alt="A portrait of Ritz, a modern tech-focused professional, with soft cyan backlighting that creates a futuristic glow. The style is minimalist and clean, utilizing a palette of deep navy and bright cyan. The character has an expression of focused calm, appearing as a high-resolution profile avatar for a sophisticated health circle app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmG74P48z_9t1htPCJHQ2YgBryKSdUr1QPvtEflqfhO8vC8XDp60a8VswuvhTBpSjL4KVFfw0HaI5e7yqHp1Oq01DHfsM21-HDtiKN9Xb1ZMnJBuzJ8IBT4fRwbFbzLto5sBBUvJLS189P6ekgaMR0uq7oX-makLitOOWC37UgLRisnMXHxpE-fR2pT6t5USdO4est07vMxlgeCngddgMzlSqeSyFgYkWU4dVw0UPGxWD3M8z-h2ltwiPYmhi4444n8yozlA_UcpWl"/>
+<div class="absolute inset-0 bg-primary/20"></div>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-bold text-on-surface">Ritz (You)</p>
+<p class="font-label-sm text-label-sm text-outline">Steady progress</p>
+</div>
+<div class="text-right">
+<p class="font-display text-headline-md text-primary">85</p>
+<p class="font-label-sm text-label-sm text-outline">Score</p>
+</div>
+</div>
+<!-- Rank 3: Alex -->
+<div class="glass-card rounded-xl p-md flex items-center gap-md">
+<div class="flex items-center justify-center w-8">
+<span class="font-display text-headline-md text-outline">3</span>
+</div>
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A portrait of Alex in a dimly lit, high-end environment, reflecting a serene and science-backed lifestyle. The image features cinematic lighting with hints of royal blue and ice blue tones. The visual style is premium and artistic, emphasizing health and wellness through a sophisticated, high-contrast digital photography aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDYgquHmHLqmaNjzYaXOE0h6Yd9cZhJZ2RpExy4PzYNpBdx4iSbWWIkFgQqB3xxqWRBro5Cmq507iy5DC6OZy3UeCfpwvmPbFXANPvi8BaKB_P9OTJyG4US2YJvHGqrl_0AY1teIzLtfPi-FKcnWIiQbKlcrHYW4OYG6xarUQ7Q49Z-WlXixHj3EndTpdYx3hKEis_OyXovc2_tPMKC05lek9SG__yLdL0iOCdUPLSRtO2X-VrhQSDqWVdnsj4hHKPk4aSsAXx3diO"/>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-bold text-on-surface">Alex</p>
+<p class="font-label-sm text-label-sm text-outline">Rising star</p>
+</div>
+<div class="text-right">
+<p class="font-display text-headline-md text-on-surface">78</p>
+<p class="font-label-sm text-label-sm text-outline">Score</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Community Insights (Bento style) -->
+<section class="mt-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Circle Activity</h3>
+<div class="grid grid-cols-2 gap-md">
+<div class="glass-card rounded-xl p-md flex flex-col gap-xs">
+<span class="material-symbols-outlined text-secondary">groups</span>
+<p class="font-display text-headline-md text-on-surface">12</p>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Active Friends</p>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col gap-xs">
+<span class="material-symbols-outlined text-primary">star</span>
+<p class="font-display text-headline-md text-on-surface">88%</p>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Group Avg</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Execution -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-background/40 backdrop-blur-xl border-t border-outline-variant/10 flex justify-around items-center px-4 py-3 pb-safe shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">bedtime</span>
+<span class="font-label-sm text-label-sm">Wind Down</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 shadow-[0_0_12px_rgba(36,107,253,0.4)]" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<script>
+    // Simple micro-interaction for leaderboard cards
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousedown', () => {
+        card.style.transform = 'scale(0.98)';
+        card.style.transition = 'transform 0.1s ease-in-out';
+      });
+      card.addEventListener('mouseup', () => {
+        card.style.transform = 'scale(1)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'scale(1)';
+      });
+    });
+  </script>
+</body></html>

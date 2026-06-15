@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ritz Sleep - Mindfulness &amp; Recovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #000000;
+            font-family: 'Inter', sans-serif;
+            color: #dee1f9;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(14, 19, 35, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(225, 232, 240, 0.12);
+        }
+
+        .luminous-glow {
+            box-shadow: 0 0 40px rgba(0, 229, 255, 0.2);
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.15); opacity: 0.9; }
+        }
+
+        .breathing-circle {
+            animation: breathe 8s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.4) 0%, rgba(0, 229, 255, 0) 70%);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#dbe1ff",
+                      "on-error-container": "#ffdad6",
+                      "inverse-on-surface": "#2b3041",
+                      "on-primary": "#002a76",
+                      "on-primary-fixed-variant": "#003ea6",
+                      "surface": "#0e1323",
+                      "secondary-container": "#00e3fd",
+                      "on-primary-fixed": "#00174a",
+                      "on-primary-container": "#fffeff",
+                      "primary": "#b3c5ff",
+                      "on-background": "#dee1f9",
+                      "surface-tint": "#b3c5ff",
+                      "secondary": "#bdf4ff",
+                      "on-surface-variant": "#c2c6d8",
+                      "tertiary-fixed": "#dce3eb",
+                      "outline-variant": "#424655",
+                      "surface-container-lowest": "#080d1d",
+                      "on-tertiary-container": "#ffffff",
+                      "primary-container": "#246bfd",
+                      "tertiary-container": "#70777e",
+                      "on-tertiary-fixed-variant": "#40484e",
+                      "inverse-surface": "#dee1f9",
+                      "secondary-fixed": "#9cf0ff",
+                      "surface-container": "#1a1f30",
+                      "on-secondary-fixed": "#001f24",
+                      "on-secondary-container": "#00616d",
+                      "inverse-primary": "#0054d8",
+                      "on-error": "#690005",
+                      "surface-container-low": "#161b2b",
+                      "tertiary-fixed-dim": "#c0c7cf",
+                      "surface-container-high": "#25293a",
+                      "tertiary": "#c0c7cf",
+                      "surface-container-highest": "#2f3446",
+                      "primary-fixed-dim": "#b3c5ff",
+                      "surface-dim": "#0e1323",
+                      "on-tertiary": "#2a3137",
+                      "on-secondary-fixed-variant": "#004f58",
+                      "on-secondary": "#00363d",
+                      "error": "#ffb4ab",
+                      "surface-variant": "#2f3446",
+                      "secondary-fixed-dim": "#00daf3",
+                      "on-tertiary-fixed": "#151c22",
+                      "on-surface": "#dee1f9",
+                      "surface-bright": "#34384a",
+                      "background": "#0e1323",
+                      "error-container": "#93000a",
+                      "outline": "#8c90a1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "gutter-mobile": "12px",
+                      "md": "16px",
+                      "base": "4px",
+                      "xs": "8px",
+                      "xl": "32px",
+                      "sm": "12px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "display": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#000000] selection:bg-secondary-container/30">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background/40 backdrop-blur-xl border-b border-outline-variant/15 flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">cast_connected</span>
+<h1 class="font-display text-headline-md text-primary tracking-tight">Ritz Sleep</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline hover:bg-surface-bright/20 p-2 rounded-full cursor-pointer transition-colors">notifications</span>
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-lg mx-auto min-h-screen">
+<!-- Header Section -->
+<section class="mb-xl text-center">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-base">Mindfulness &amp; Recovery</h2>
+<p class="font-label-md text-label-md text-outline">Rebalance your nervous system</p>
+</section>
+<!-- Main Breathing Visualizer -->
+<section class="relative flex flex-col items-center justify-center py-xl mb-xl">
+<div class="breathing-circle w-64 h-64 rounded-full flex items-center justify-center relative">
+<div class="absolute inset-0 border-2 border-secondary-container/20 rounded-full animate-pulse"></div>
+<p class="font-headline-md text-headline-md text-secondary-fixed text-center drop-shadow-[0_0_8px_rgba(0,229,255,0.6)]" id="breathing-text">Breathe In...</p>
+</div>
+<!-- Biometric Card -->
+<div class="mt-xl glass-card rounded-xl px-lg py-md w-full flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest block mb-base">Biometric Status</span>
+<p class="font-body-lg text-body-lg text-[#E1E8F0]">Current Stress Level: <span class="text-secondary-fixed">Low</span></p>
+</div>
+<div class="text-right">
+<p class="font-display text-headline-md text-secondary-fixed">65ms</p>
+<span class="font-label-sm text-label-sm text-outline">HRV Avg</span>
+</div>
+</div>
+</section>
+<!-- Sessions Horizontal Scroll -->
+<section class="mb-xl">
+<div class="flex justify-between items-end mb-md">
+<h3 class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Recommended Sessions</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="flex overflow-x-auto gap-md pb-md hide-scrollbar -mx-margin-mobile px-margin-mobile">
+<!-- Session Card 1 -->
+<div class="flex-none w-64 glass-card rounded-xl overflow-hidden group cursor-pointer active:scale-95 transition-transform">
+<div class="relative h-32 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A tranquil digital art composition of a deep indigo ocean surface at night, with subtle moonlit ripples creating a sense of infinite calm. The style is minimalist with a high-end cinematic feel, using a palette of dark navy and soft cyan glows to reflect a restorative and peaceful environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpY0jIxcas_g9c9UT0RNvmWA9J4D9sMugHPZ28bCFhWs7Fl265f0zKEdVpKQvX8U-m-0wFwQvKW2at72_xd3-3jA8qkGX-FSuKRXH163pib-pzjc6OC-kQ-CUbLPAW6dHmlq8PUSwaRhRtOTxAx2-kk-72D_LxmPib-TpzK-jj4DbkhyScjcMsMbTASJwggypf2OHxtvm2eXnepxWcKk5g6hgX3GlzXURujDyBnUbjvW6WeqqQwHh--L23cbmf8Zd1SVjZjfnK4dtI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute bottom-2 left-3 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">timer</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed">10 Min</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-[#E1E8F0] mb-base">NSDR</h4>
+<p class="font-body-md text-body-md text-outline line-clamp-2">Non-Sleep Deep Rest for metabolic recovery and focus.</p>
+</div>
+</div>
+<!-- Session Card 2 -->
+<div class="flex-none w-64 glass-card rounded-xl overflow-hidden group cursor-pointer active:scale-95 transition-transform">
+<div class="relative h-32 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Abstract visualization of rhythmic light geometry, featuring glowing lines that form a perfect cube structure against a pitch-black background. The lighting uses neon ice-blue strokes with soft cyan glows, representing the structural and calming nature of box breathing exercises in a premium, high-tech mindfulness app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHQXdCB0I3crFJL2wmNapGDMLLZyzsHWa_PyA0RZI00tiyzX9Tl2N96rMhoTmr9Gt6zIzygtuk_HJvRTl5Wjap3q3tsrcNttHjGdIQ-Veu7FT_F1he4ipjDAvymVjfsmmQxmDm3AtCjXyok57a_LWjmj6CS71WdE5NLO6-0f1U63Eu7y9ksML5SUuCOlsw0rp9ZWtwBsqcYWgArYDzx6qdx9x4OSj-WSXXtm1Br_e508wlU8yxEZH35tA1h7hyZYayMKOxCsZkmAhz"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute bottom-2 left-3 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">timer</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed">5 Min</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-[#E1E8F0] mb-base">Box Breathing</h4>
+<p class="font-body-md text-body-md text-outline line-clamp-2">Reset your nervous system and lower cortisol quickly.</p>
+</div>
+</div>
+<!-- Session Card 3 -->
+<div class="flex-none w-64 glass-card rounded-xl overflow-hidden group cursor-pointer active:scale-95 transition-transform">
+<div class="relative h-32 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A soft, ethereal digital painting of glowing vapor or mist in varying shades of royal blue and teal. The composition is asymmetrical and organic, evoking a sense of release and decompression. The lighting is diffused and luminous, creating a sophisticated atmosphere of emotional relief and serenity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfj8SJvfSh6qxLezjErJZU-owvHEWb0eKc0Ye1OizVxB9EH_UerTly1MCQJ-WTcByIQIO5kTJBU4NyAVzRoZCUAveHZWpKWmpfgOVXjWt5VVbc3SpIpY7yTcRSnPnDOnHF-JkNq80uwQl5A2gs31z1zPGw9XoGP4MyM1Q6-GF2WiRdd543gNk_wPMSpcDm97OQc4jMu310rG3rB8-ZQsukplpVVVTu6Wc0cMIHLqLCHE_p1UfQIVba7qYOP4r_Qg5JNKdmbBMKpbCy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute bottom-2 left-3 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">timer</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed">15 Min</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-[#E1E8F0] mb-base">Anxiety Relief</h4>
+<p class="font-body-md text-body-md text-outline line-clamp-2">Guided visualization to de-escalate emotional tension.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Recovery Stats Bento Grid -->
+<section class="grid grid-cols-2 gap-md mb-xl">
+<div class="glass-card p-md rounded-xl col-span-2 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm text-outline uppercase">Mental Readiness</h5>
+<p class="font-headline-md text-headline-md text-[#E1E8F0]">88% Optimal</p>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl">
+<span class="material-symbols-outlined text-secondary-fixed mb-xs">waves</span>
+<h5 class="font-label-sm text-label-sm text-outline uppercase">Breath Rate</h5>
+<p class="font-headline-md text-headline-md text-[#E1E8F0]">12 <span class="text-label-sm font-normal">bpm</span></p>
+</div>
+<div class="glass-card p-md rounded-xl">
+<span class="material-symbols-outlined text-primary mb-xs">favorite</span>
+<h5 class="font-label-sm text-label-sm text-outline uppercase">RHR</h5>
+<p class="font-headline-md text-headline-md text-[#E1E8F0]">54 <span class="text-label-sm font-normal">bpm</span></p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-background/40 backdrop-blur-xl border-t border-outline-variant/10 flex justify-around items-center px-4 py-3 pb-safe shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined transition-transform duration-150 group-active:scale-90">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 shadow-[0_0_12px_rgba(36,107,253,0.4)] cursor-pointer group">
+<span class="material-symbols-outlined transition-transform duration-150 group-active:scale-90" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+<span class="font-label-sm text-label-sm">Wind Down</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined transition-transform duration-150 group-active:scale-90">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined transition-transform duration-150 group-active:scale-90">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</div>
+</nav>
+<script>
+        // Simple breathing text interaction
+        const breathingText = document.getElementById('breathing-text');
+        const states = ["Breathe In...", "Hold...", "Breathe Out...", "Hold..."];
+        let currentState = 0;
+
+        setInterval(() => {
+            currentState = (currentState + 1) % states.length;
+            breathingText.style.opacity = 0;
+            setTimeout(() => {
+                breathingText.innerText = states[currentState];
+                breathingText.style.opacity = 1;
+            }, 500);
+        }, 4000);
+
+        // Add smooth fade for text transition
+        breathingText.style.transition = "opacity 0.8s ease-in-out";
+    </script>
+</body></html>
